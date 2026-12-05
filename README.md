@@ -1,12 +1,12 @@
-# WFHelper
+# VEXSTRIA
 
 Unofficial Warframe companion app for Windows and Linux. It reads your
 inventory, prices it with live warframe.market data, scans relic rewards on
 screen and tracks your arbitration runs straight from EE.log.
 
-**[wfhelper.com](https://wfhelper.com)**: download, the full feature tour, and FAQ.
+**[vexstria.com](https://vexstria.com)**: download, the full feature tour, and FAQ.
 
-![WFHelper inventory with live warframe.market prices](.github/screenshots/inventory.png)
+![VEXSTRIA inventory with live warframe.market prices](.github/screenshots/inventory.png)
 
 <sub>Shown in the midnight-blue theme. 16 themes are built in, or build your own.</sub>
 
@@ -40,26 +40,26 @@ Notifications: in-game whispers, warframe.market DMs and arbitration windows can
 show desktop notifications while you play.
 
 > **Set Warframe's interface language to English.** Relic and riven scans only
-> read English item names. WFHelper's own display language is separate and can
+> read English item names. VEXSTRIA's own display language is separate and can
 > be changed in Settings.
 
 ## Install
 
-Download the latest `WFHelper-<version>-Setup.exe` from
-[Releases](https://github.com/WFHelper/WFHelper/releases) and run it.
+Download the latest `VEXSTRIA-<version>-Setup.exe` from
+[Releases](https://github.com/VEXSTRIA/VEXSTRIA/releases) and run it.
 
 Windows SmartScreen may warn you the first time because the installer is not
 code-signed: click "More info", then "Run anyway".
 
 ### Linux
 
-Download `WFHelper-<version>.AppImage` from
-[Releases](https://github.com/WFHelper/WFHelper/releases), make it executable
+Download `VEXSTRIA-<version>.AppImage` from
+[Releases](https://github.com/VEXSTRIA/VEXSTRIA/releases), make it executable
 and run it:
 
 ```
-chmod +x WFHelper-*.AppImage
-./WFHelper-*.AppImage
+chmod +x VEXSTRIA-*.AppImage
+./VEXSTRIA-*.AppImage
 ```
 
 In a file manager instead: right-click the file, open Properties, then
@@ -68,23 +68,23 @@ Permissions, tick "Allow executing as program" and double-click it.
 Good to know:
 
 - **Warframe runs through Steam (Proton), Heroic, Lutris, Bottles or Wine.**
-  WFHelper finds the game's log on its own, including Flatpak installs and
+  VEXSTRIA finds the game's log on its own, including Flatpak installs and
   Snap Steam.
 - **Inventory comes straight from the running game.** Nothing extra to
   download on Linux.
 - **Wayland picks its own backend.** The app puts itself on XWayland so the overlays
   can sit on top of the game. Compositors without a real XWayland (niri) show
-  no window at all, so WFHelper notices, restarts on native Wayland and
+  no window at all, so VEXSTRIA notices, restarts on native Wayland and
   remembers it. Settings lets you pick the backend by hand. Wayland gives no
   app a way to force itself above another, so overlays are best-effort there.
 - **Native Wayland has no global hotkeys.** The overlay unlock key never fires
   there, so use "Switch to interactive overlays" in Settings > Overlays, or bind
   `--toggle-overlay-interaction` to a key in your compositor. In niri:
-  `Mod+I { spawn "/path/to/WFHelper.AppImage" "--toggle-overlay-interaction"; }`
+  `Mod+I { spawn "/path/to/VEXSTRIA.AppImage" "--toggle-overlay-interaction"; }`
 - **SteamOS is untested.** Desktop mode may work like any other distro. Game
   mode is not supported: gamescope only displays the game it launched, so
   forcing the app into it can freeze the session.
-- **Screen capture:** on sway, Hyprland, river and niri, WFHelper copies the
+- **Screen capture:** on sway, Hyprland, river and niri, VEXSTRIA copies the
   screen straight from the compositor with no dialog, also under XWayland. On
   GNOME, KDE Plasma and COSMIC the first overlay scan opens the screen-share
   dialog once per session. Pick the monitor Warframe runs on.
@@ -108,9 +108,9 @@ Good to know:
   JSON or AlecaFrame import.
 - **Reward and planner scans:**
   - sway, Hyprland, river and niri: nothing to install and no dialog, also
-    under XWayland. WFHelper copies the screen straight from the compositor.
+    under XWayland. VEXSTRIA copies the screen straight from the compositor.
     If you turned on Hyprland's permission prompts, allow screen copy for
-    WFHelper.
+    VEXSTRIA.
   - GNOME, KDE Plasma and COSMIC: scans go through the desktop's screen-share
     portal. Install `xdg-desktop-portal-gnome` (GNOME), `xdg-desktop-portal-kde`
     (KDE Plasma) or `xdg-desktop-portal-cosmic` (COSMIC) and log out and back
@@ -118,12 +118,12 @@ Good to know:
     screen in a browser: a share dialog should open. **Settings > Overlays >
     Set up screen capture** opens that dialog before you play, so it does not
     hide behind the game on the first reward screen.
-  - GNOME has no layer-shell overlays, so keep WFHelper on XWayland there.
+  - GNOME has no layer-shell overlays, so keep VEXSTRIA on XWayland there.
   - On an X11 session there is no dialog and nothing to install.
 - **Saving your warframe.market login needs a keyring:** gnome-keyring, KWallet
-  or KeePassXC with Secret Service turned on. WFHelper uses it on its own when
+  or KeePassXC with Secret Service turned on. VEXSTRIA uses it on its own when
   one is running. If you still have to sign in after every restart, start
-  WFHelper with `--password-store=gnome-libsecret` (or
+  VEXSTRIA with `--password-store=gnome-libsecret` (or
   `--password-store=kwallet6` on KDE).
 
 ### Inventory data
@@ -134,7 +134,7 @@ sources:
 - warframe-api-helper (recommended): on Windows it downloads
   [Sainan/warframe-api-helper](https://github.com/Sainan/warframe-api-helper)
   and loads its `inventory.json` snapshots while you play. On Linux this option
-  is called "Read from the running game": WFHelper takes the login token from
+  is called "Read from the running game": VEXSTRIA takes the login token from
   the running game and downloads your inventory itself
 - JSON import: open an `inventory.json` export you already have
 - AlecaFrame import: decrypts AlecaFrame's local `lastData.dat` cache
@@ -172,6 +172,9 @@ pnpm run dist:win   # build the Windows installer (NSIS)
 
 ## Credits
 
+VEXSTRIA is a rebranded fork of [WFHelper](https://github.com/WFHelper/WFHelper). The original project and its contributors retain their credit; see the MIT licence in `LICENSE`.
+
+
 - [warframe.market](https://warframe.market): prices and order data
 - Digital Extremes' Public Export: item data and images
 - [WFCD](https://github.com/WFCD) community projects: the item database
@@ -186,7 +189,7 @@ pnpm run dist:win   # build the Windows installer (NSIS)
 
 ## Support
 
-WFHelper is free and open source, with no ads or accounts. If it saves you
+VEXSTRIA is free and open source, with no ads or accounts. If it saves you
 plat, [Patreon](https://www.patreon.com/WFHelper) helps pay for the Cloudflare
 hosting it runs on. Supporters get a Discord role and a thank-you in the app.
 
