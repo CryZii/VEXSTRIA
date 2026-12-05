@@ -87,7 +87,7 @@
     "companion",
     "inventory"
   ],
-  "author": "WFHelper",
+  "author": "VEXSTRIA",
   "license": "MIT",
   "devDependencies": {
     "@electron/asar": "^3.4.1",
