@@ -23,10 +23,10 @@
   import { resetTourAutoStart } from "../stores/tour.js";
   import type { MessageKey } from "../lib/i18n.js";
   import { VIEW_LABEL_KEYS, type SidebarViewName } from "../lib/viewRegistry.js";
-  import FeedbackModal from "./FeedbackModal.svelte";
+  import ModalShell from "./ModalShell.svelte";
 
   $: showDevTools = $devMode;
-  let feedbackOpen = false;
+  let creditsOpen = false;
 
   interface NavItem {
     view: SidebarViewName;
@@ -293,11 +293,11 @@
     {/if}
     <button
       type="button"
-      data-feedback-open
+      data-credits-open
       class="nav-btn relative flex w-full cursor-pointer items-center gap-3 rounded-md border-0 bg-transparent px-3.5 py-2.5 font-display text-base font-medium tracking-wide text-text-muted transition-colors duration-150 hover:bg-bg-hover hover:text-text-primary"
-      title={$tr("feedback.title")}
-      aria-label={$tr("feedback.title")}
-      on:click={() => (feedbackOpen = true)}
+      title="Credits"
+      aria-label="Credits"
+      on:click={() => (creditsOpen = true)}
     >
       <svg
         viewBox="0 0 24 24"
@@ -312,13 +312,21 @@
         <path d="M21 15a3 3 0 01-3 3H8l-5 4V6a3 3 0 013-3h12a3 3 0 013 3z" />
         <path d="M8 10h8M8 14h5" />
       </svg>
-      <span>{$tr("feedback.title")}</span>
+      <span>Credits</span>
     </button>
   </div>
 </nav>
 
-{#if feedbackOpen}
-  <FeedbackModal onClose={() => (feedbackOpen = false)} />
+{#if creditsOpen}
+  <ModalShell ariaLabel="Credits" onClose={() => (creditsOpen = false)}>
+    <section class="relative z-[1] w-[520px] max-w-[calc(100vw-2rem)] rounded-xl border border-border-strong bg-bg-surface p-6">
+      <header class="mb-4 flex items-center justify-between gap-4">
+        <h2 class="m-0 font-display text-lg font-semibold text-text-primary">Credits</h2>
+        <button type="button" class="btn-secondary btn-sm" on:click={() => (creditsOpen = false)}>Close</button>
+      </header>
+      <p class="m-0 text-sm leading-relaxed text-text-secondary">This is a fork developed by CryZii and expanded on with more features like a weekly tracker</p>
+    </section>
+  </ModalShell>
 {/if}
 
 <div
