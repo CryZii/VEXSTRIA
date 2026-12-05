@@ -172,7 +172,7 @@ pnpm run dist:win   # build the Windows installer (NSIS)
 
 ## Credits
 
-VEXSTRIA is a rebranded fork of [WFHelper](https://github.com/WFHelper/WFHelper). The original project and its contributors retain their credit; see the MIT licence in `LICENSE`.
+VEXSTRIA is an independently maintained Warframe companion. See the MIT licence in `LICENSE`.
 
 
 - [warframe.market](https://warframe.market): prices and order data
@@ -190,8 +190,8 @@ VEXSTRIA is a rebranded fork of [WFHelper](https://github.com/WFHelper/WFHelper)
 ## Support
 
 VEXSTRIA is free and open source, with no ads or accounts. If it saves you
-plat, [Patreon](https://www.patreon.com/WFHelper) helps pay for the Cloudflare
-hosting it runs on. Supporters get a Discord role and a thank-you in the app.
+plat, [Patreon](https://www.patreon.com/VEXSTRIA) helps pay for the Cloudflare
+hosting it runs on. 
 
 ## Disclaimer
 
