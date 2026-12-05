@@ -198,6 +198,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Set release tag
+        shell: bash
+        run: echo "VERSION_TAG=v${{ inputs.version }}" >> "$GITHUB_ENV"
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
 
