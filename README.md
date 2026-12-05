@@ -4,7 +4,7 @@ Unofficial Warframe companion app for Windows and Linux. It reads your
 inventory, prices it with live warframe.market data, scans relic rewards on
 screen and tracks your arbitration runs straight from EE.log.
 
-**[vexstria.com](https://vexstria.com)**: download, the full feature tour, and FAQ.
+**[vexstria.com](https://wfhelper.com)**: download, the full feature tour, and FAQ.
 
 ![VEXSTRIA inventory with live warframe.market prices](.github/screenshots/inventory.png)
 
@@ -46,7 +46,7 @@ show desktop notifications while you play.
 ## Install
 
 Download the latest `VEXSTRIA-<version>-Setup.exe` from
-[Releases](https://github.com/VEXSTRIA/VEXSTRIA/releases) and run it.
+[Releases](https://github.com/CryZii/VEXSTRIA/releases) and run it.
 
 Windows SmartScreen may warn you the first time because the installer is not
 code-signed: click "More info", then "Run anyway".
@@ -54,7 +54,7 @@ code-signed: click "More info", then "Run anyway".
 ### Linux
 
 Download `VEXSTRIA-<version>.AppImage` from
-[Releases](https://github.com/VEXSTRIA/VEXSTRIA/releases), make it executable
+[Releases](https://github.com/CryZii/VEXSTRIA/releases), make it executable
 and run it:
 
 ```
