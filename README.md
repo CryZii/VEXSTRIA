@@ -189,9 +189,7 @@ VEXSTRIA is an independently maintained Warframe companion. See the MIT licence 
 
 ## Support
 
-VEXSTRIA is free and open source, with no ads or accounts. If it saves you
-plat, [Patreon](https://www.patreon.com/VEXSTRIA) helps pay for the Cloudflare
-hosting it runs on. 
+VEXSTRIA is free and open source, with no ads or accounts. 
 
 ## Disclaimer
 
