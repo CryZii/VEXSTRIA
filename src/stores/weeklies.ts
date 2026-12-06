@@ -76,14 +76,14 @@ function scheduleNextReset(): void {
   if (resetTimer !== null) clearTimeout(resetTimer);
   const now = new Date();
   const nextMonday = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-  nextMonday.setUTCDate(nextMonday.getUTCDate() + (8 - nextMonday.getUTCDay()) % 7 || 7);
+  const daysUntilMonday = (8 - now.getUTCDay()) % 7 || 7;
+  nextMonday.setUTCDate(nextMonday.getUTCDate() + daysUntilMonday);
   nextMonday.setUTCHours(0, 0, 0, 0);
   resetTimer = setTimeout(resetForNewWeek, Math.max(1, nextMonday.getTime() - now.getTime()));
 }
 
-scheduleNextReset();
-
 if (typeof window !== "undefined") {
+  scheduleNextReset();
   window.addEventListener("focus", resetForNewWeek);
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") resetForNewWeek();
