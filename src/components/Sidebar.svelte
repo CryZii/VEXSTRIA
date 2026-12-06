@@ -346,7 +346,6 @@
   </ModalShell>
 {/if}
 
-
 <div
   data-sidebar-grip
   class="sidebar-grip"
