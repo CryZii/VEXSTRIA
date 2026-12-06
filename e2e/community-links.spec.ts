@@ -30,6 +30,6 @@ test("Credits opens from the sidebar and closes cleanly", async () => {
   const modal = page.getByRole("dialog", { name: "Credits" });
   await expect(modal).toBeVisible();
   await expect(modal).toContainText("This is a fork developed by CryZii");
-  await modal.getByRole("button", { name: "Close" }).click();
+  await modal.locator("section button.btn-secondary").click();
   await expect(modal).toHaveCount(0);
 });
