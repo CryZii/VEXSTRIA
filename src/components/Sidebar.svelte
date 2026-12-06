@@ -319,12 +319,22 @@
 
 {#if creditsOpen}
   <ModalShell ariaLabel="Credits" onClose={() => (creditsOpen = false)}>
-    <section class="relative z-[1] w-[520px] max-w-[calc(100vw-2rem)] rounded-xl border border-border-strong bg-bg-surface p-6">
+    <section
+      class="relative z-[1] w-[520px] max-w-[calc(100vw-2rem)] rounded-xl border border-border-strong bg-bg-surface p-6"
+    >
       <header class="mb-4 flex items-center justify-between gap-4">
         <h2 class="m-0 font-display text-lg font-semibold text-text-primary">Credits</h2>
-        <button type="button" class="btn-secondary btn-sm" on:click={() => (creditsOpen = false)}>Close</button>
+        <button
+          type="button"
+          class="btn-secondary btn-sm"
+          on:click={() => (creditsOpen = false)}
+        >
+          Close
+        </button>
       </header>
-      <p class="m-0 text-sm leading-relaxed text-text-secondary">This is a fork developed by CryZii and expanded on with more features like a weekly tracker</p>
+      <p class="m-0 text-sm leading-relaxed text-text-secondary">
+        This is a fork developed by CryZii and expanded on with more features like a weekly tracker
+      </p>
     </section>
   </ModalShell>
 {/if}
