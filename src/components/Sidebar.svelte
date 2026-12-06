@@ -319,6 +319,7 @@
 
 {#if creditsOpen}
   <ModalShell ariaLabel="Credits" onClose={() => (creditsOpen = false)}>
+    <!-- prettier-ignore -->
     <section
       class="relative z-[1] w-[520px] max-w-[calc(100vw-2rem)] rounded-xl border border-border-strong bg-bg-surface p-6"
     >
