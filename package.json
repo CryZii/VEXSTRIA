@@ -204,7 +204,7 @@
     ],
     "afterPack": "scripts/verify-packaged-runtime-assets.cjs",
     "win": {
-      "icon": "assets/logo.ico",
+      "icon": "assets/logo.png",
       "target": [
         "nsis"
       ]
@@ -230,9 +230,9 @@
       "allowElevation": true,
       "allowToChangeInstallationDirectory": true,
       "artifactName": "${productName}-${version}-Setup.${ext}",
-      "installerIcon": "assets/logo.ico",
-      "uninstallerIcon": "assets/logo.ico",
-      "installerHeaderIcon": "assets/logo.ico",
+      "installerIcon": "assets/logo.png",
+      "uninstallerIcon": "assets/logo.png",
+      "installerHeaderIcon": "assets/logo.png",
       "include": "build/installer.nsh",
       "uninstallDisplayName": "VEXSTRIA",
       "shortcutName": "VEXSTRIA",
