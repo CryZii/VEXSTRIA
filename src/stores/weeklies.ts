@@ -24,14 +24,22 @@ let activeWeek = utcWeekStart();
 const stores = {} as Record<(typeof WEEKLY_TASKS)[number], Writable<boolean>>;
 
 function readTask(task: (typeof WEEKLY_TASKS)[number]): boolean {
+  const key = STORAGE_PREFIX + task.toLowerCase().replace(/\\s+/g, "-");
+  const raw = readStorage(key);
+  // Preserve existing checkmarks for the remainder of this UTC week while
+  // migrating the old boolean format to the week-stamped format.
+  if (raw === "1" || raw === "0") {
+    writeStorage(key, JSON.stringify({ weekStart: activeWeek, checked: raw === "1" }));
+    return raw === "1";
+  }
   try {
-    const parsed: unknown = JSON.parse(readStorage(STORAGE_PREFIX + task.toLowerCase().replace(/\s+/g, "-")) ?? "null");
+    const parsed: unknown = JSON.parse(raw ?? "null");
     if (parsed && typeof parsed === "object" && "weekStart" in parsed && "checked" in parsed) {
       const value = parsed as { weekStart?: unknown; checked?: unknown };
       return value.weekStart === activeWeek && value.checked === true;
     }
   } catch {
-    // Missing or older-format values start unchecked in the current week.
+    // Missing or unreadable values start unchecked in the current week.
   }
   return false;
 }
