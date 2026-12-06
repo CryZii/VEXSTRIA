@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
+  import { derived } from "svelte/store";
   import { currentView } from "../stores/app.js";
   import { invoke, send } from "../lib/ipc.js";
   import { tr } from "../lib/i18n.js";
@@ -25,6 +26,11 @@
   import { VIEW_LABEL_KEYS, type SidebarViewName } from "../lib/viewRegistry.js";
   import ModalShell from "./ModalShell.svelte";
   import { WEEKLY_TASKS, weeklyTaskChecks } from "../stores/weeklies.js";
+
+  const weeklyChecks = derived(
+    WEEKLY_TASKS.map((task) => weeklyTaskChecks[task]),
+    (values) => Object.fromEntries(WEEKLY_TASKS.map((task, index) => [task, values[index]])),
+  );
 
   $: showDevTools = $devMode;
   let creditsOpen = false;
@@ -392,7 +398,7 @@
           <label class="flex cursor-pointer items-center gap-3 rounded-lg border border-border bg-bg-base px-3 py-2.5 text-sm text-text-primary hover:bg-bg-hover">
             <input
               type="checkbox"
-              checked={$weeklyTaskChecks[task]}
+              checked={$weeklyChecks[task]}
               on:change={(event) => weeklyTaskChecks[task].set(event.currentTarget.checked)}
               class="h-4 w-4 accent-[var(--accent)]"
             />
