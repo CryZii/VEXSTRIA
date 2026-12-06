@@ -1,0 +1,67 @@
+name: Build Windows Installer
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate runtime configuration
+        env:
+          VITE_WFM_BACKEND_URL: ${{ secrets.VITE_WFM_BACKEND_URL || 'https://api.wfhelper.com' }}
+          VITE_WFM_BACKEND_DIRECT_FALLBACK: ${{ vars.VITE_WFM_BACKEND_DIRECT_FALLBACK || 'high' }}
+          VITE_WFM_BACKEND_BOOTSTRAP_ENABLED: ${{ vars.VITE_WFM_BACKEND_BOOTSTRAP_ENABLED || '1' }}
+        run: node scripts/validate-release-env.mjs
+
+      - name: Verify ONNX models
+        run: pnpm run verify:onnx-models
+
+      - name: Build application
+        run: pnpm run build
+        env:
+          VITE_WFM_BACKEND_URL: ${{ secrets.VITE_WFM_BACKEND_URL || 'https://api.wfhelper.com' }}
+          VITE_WFM_BACKEND_DIRECT_FALLBACK: ${{ vars.VITE_WFM_BACKEND_DIRECT_FALLBACK || 'high' }}
+          VITE_WFM_BACKEND_BOOTSTRAP_ENABLED: ${{ vars.VITE_WFM_BACKEND_BOOTSTRAP_ENABLED || '1' }}
+
+      - name: Build Windows installer
+        run: pnpm exec electron-builder --win nsis --publish never
+
+      - name: Verify packaged Windows runtime
+        run: pnpm run test:packaged release/win-unpacked/VEXSTRIA.exe
+
+      - name: Verify sustained overlay lifecycle
+        run: pnpm run test:overlay-stress
+
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: VEXSTRIA-Windows-Installer
+          path: |
+            release/VEXSTRIA-*-Setup.exe
+            release/*.blockmap
+            release/latest.yml
+          if-no-files-found: error
+          retention-days: 30
