@@ -24,9 +24,11 @@
   import type { MessageKey } from "../lib/i18n.js";
   import { VIEW_LABEL_KEYS, type SidebarViewName } from "../lib/viewRegistry.js";
   import ModalShell from "./ModalShell.svelte";
+  import { WEEKLY_TASKS, weeklyTaskChecks } from "../stores/weeklies.js";
 
   $: showDevTools = $devMode;
   let creditsOpen = false;
+  let weekliesOpen = false;
 
   interface NavItem {
     view: SidebarViewName;
@@ -314,6 +316,29 @@
       </svg>
       <span>Credits</span>
     </button>
+    <button
+      type="button"
+      data-weeklies-open
+      class="nav-btn relative flex w-full cursor-pointer items-center gap-3 rounded-md border-0 bg-transparent px-3.5 py-2.5 font-display text-base font-medium tracking-wide text-text-muted transition-colors duration-150 hover:bg-bg-hover hover:text-text-primary"
+      title="Weeklies"
+      aria-label="Weeklies"
+      on:click={() => (weekliesOpen = true)}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="h-6 w-6 shrink-0"
+        aria-hidden="true"
+      >
+        <rect x="4" y="4" width="16" height="16" rx="2" />
+        <path d="m8 12 2.5 2.5L16 9" />
+      </svg>
+      <span>Weeklies</span>
+    </button>
   </div>
 </nav>
 
@@ -334,8 +359,47 @@
         </button>
       </header>
       <p class="m-0 text-sm leading-relaxed text-text-secondary">
-        This is a fork developed by CryZii and expanded on with more features like a weekly tracker
+        This is a fork made by CryZii but the original is known as WFHelper. This is an expansion to give more unique features whilst retaining the original foundations. You can join our discord at
+        <a
+          href="https://discord.gg/5pVYSa7ekz"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-accent underline underline-offset-2 hover:text-text-primary"
+        >https://discord.gg/5pVYSa7ekz</a>
       </p>
+    </section>
+  </ModalShell>
+{/if}
+
+{#if weekliesOpen}
+  <ModalShell ariaLabel="Weeklies" onClose={() => (weekliesOpen = false)}>
+    <!-- prettier-ignore -->
+    <section
+      class="relative z-[1] w-[520px] max-w-[calc(100vw-2rem)] rounded-xl border border-border-strong bg-bg-surface p-6"
+    >
+      <header class="mb-4 flex items-center justify-between gap-4">
+        <h2 class="m-0 font-display text-lg font-semibold text-text-primary">Weeklies</h2>
+        <button
+          type="button"
+          class="btn-secondary btn-sm"
+          on:click={() => (weekliesOpen = false)}
+        >
+          Close
+        </button>
+      </header>
+      <div class="grid gap-3">
+        {#each WEEKLY_TASKS as task (task)}
+          <label class="flex cursor-pointer items-center gap-3 rounded-lg border border-border bg-bg-base px-3 py-2.5 text-sm text-text-primary hover:bg-bg-hover">
+            <input
+              type="checkbox"
+              checked={$weeklyTaskChecks[task]}
+              on:change={(event) => weeklyTaskChecks[task].set(event.currentTarget.checked)}
+              class="h-4 w-4 accent-[var(--accent)]"
+            />
+            <span>{task}</span>
+          </label>
+        {/each}
+      </div>
     </section>
   </ModalShell>
 {/if}
